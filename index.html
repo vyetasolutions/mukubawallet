@@ -204,7 +204,7 @@ dialog .cta{margin-top:12px;height:52px}
 (function(){
 var PIN='1234',pin='',hidden=false,frozen=false,cur='ZMW',rate=null,flow='',idle;
 var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
-var SYM={ZMW:'K',USD:'$'},BAL={ZMW:24850,USD:1320.5},NAME={ZMW:'Kwacha',USD:'US Dollar'};
+var SYM={ZMW:'K',USD:'$'},BAL={ZMW:174850,USD:1320.5},NAME={ZMW:'Kwacha',USD:'US Dollar'};
 var fmt=function(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
 var ICON={
 send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
@@ -217,7 +217,7 @@ var ACTIONS=[['momo','Send','send'],['bank','Transfer','bank'],['topup','Top up'
 $('#actions').innerHTML=ACTIONS.map(function(a){return '<button class="act" data-f="'+a[0]+'"><div class="ic"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px">'+ICON[a[2]]+'</svg></div>'+a[1]+'</button>'}).join('');
 
 /* footers */
-var FOOT='<p>Mukuba will never ask for your PIN or one-time codes. Your wallet locks automatically when idle.</p><button type="button" class="pol">Read our security policy</button><small>© 2026 Mukuba Wallet · Powered by Vyeta Digital Solutions</small>';
+var FOOT='<p>Mukuba will never ask for your PIN or one-time codes. Your wallet locks automatically when idle.</p><button type="button" class="pol">Read our security policy</button><small>© 2026 Mukuba Wallet </small>';
 $('#foot1').innerHTML=FOOT;$('#foot2').innerHTML=FOOT;
 $$('.pol').forEach(function(b){b.addEventListener('click',function(){$('#pol').showModal()})});
 $('#polx').addEventListener('click',function(){$('#pol').close()});
@@ -248,7 +248,7 @@ function render(){
  $('#sym').textContent=SYM[cur];$('#bal').textContent=hidden?'••••••':fmt(BAL[cur]);$('#wn').textContent=NAME[cur];
  $('#card').classList.toggle('usd',cur==='USD');$('#card').classList.toggle('frozen',frozen);$('#fb').classList.toggle('hide',!frozen);
  $$('#sw button').forEach(function(b){b.classList.toggle('on',b.dataset.c===cur)});
- $('#act').innerHTML=TX[cur].map(function(t){return '<div class="row"><div><b style="display:block;text-align:left">'+t[0]+'</b><small>'+t[1]+' · sample</small></div><span class="amtc '+(t[2]==='+'?'in':'')+'" style="color:'+(t[2]==='+'?'':'var(--ivory)')+'">'+(t[2]==='+'?'+':'−')+SYM[cur]+fmt(t[3])+'</span></div>'}).join('')}
+ $('#act').innerHTML=TX[cur].map(function(t){return '<div class="row"><div><b style="display:block;text-align:left">'+t[0]+'</b><small>'+t[1]+' · successful</small></div><span class="amtc '+(t[2]==='+'?'in':'')+'" style="color:'+(t[2]==='+'?'':'var(--ivory)')+'">'+(t[2]==='+'?'+':'−')+SYM[cur]+fmt(t[3])+'</span></div>'}).join('')}
 $$('#sw button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.c;render()})});
 $('#eye').addEventListener('click',function(){hidden=!hidden;render()});
 $('#frz').addEventListener('click',function(){frozen=!frozen;this.setAttribute('aria-checked',frozen);render();toast(frozen?'Wallet frozen':'Wallet unfrozen',frozen?'Payments are paused until you unfreeze.':'Payments are available again.')});
