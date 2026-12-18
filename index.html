@@ -10,123 +10,119 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --ink:#06130e; --deep:#0b1f17; --panel:#10291f; --line:rgba(217,197,143,.16);
-  --gold:#d9c58f; --gold-2:#b9a066; --ivory:#f1ecdc; --mute:#8fa297; --danger:#e3a08a;
-  --serif:'Instrument Serif',Georgia,serif; --sans:'Manrope',system-ui,-apple-system,sans-serif;
-}
+:root{--ink:#06130e;--deep:#0b1f17;--panel:#10291f;--line:rgba(217,197,143,.16);--gold:#d9c58f;--gold-2:#b9a066;--ivory:#f1ecdc;--mute:#8fa297;--danger:#e3a08a;--ok:#7fd1a2;
+--serif:'Instrument Serif',Georgia,serif;--sans:'Manrope',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-size:15px;line-height:1.5;
-  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
-  background-image:radial-gradient(900px 500px at 85% -10%,rgba(217,197,143,.09),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(32,110,76,.22),transparent 60%);
-  background-attachment:fixed}
+body{background:var(--ink);color:var(--ivory);font-family:var(--sans);font-size:15px;line-height:1.5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);
+background-image:radial-gradient(900px 500px at 85% -10%,rgba(217,197,143,.09),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(32,110,76,.22),transparent 60%);background-attachment:fixed}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
-.app{max-width:440px;margin:0 auto;min-height:100%;position:relative}
-.screen{display:none;min-height:100vh;min-height:100dvh;padding:28px 22px 40px;flex-direction:column}
-.screen.on{display:flex}
-.screen.on.enter{animation:in .35s ease}
+.app{max-width:440px;margin:0 auto;min-height:100%}
+.screen{display:none;min-height:100vh;min-height:100dvh;padding:28px 22px 32px;flex-direction:column}
+.screen.on{display:flex;animation:in .35s ease}
 @keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
-
-/* brand */
+.hide{display:none!important}
 .brand{display:flex;align-items:center;gap:12px}
-.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:var(--ink);
-  background:linear-gradient(145deg,#efe0b0,#b9a066);box-shadow:0 6px 20px rgba(217,197,143,.25)}
-.brand b{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:.01em}
-
+.mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:var(--ink);background:linear-gradient(145deg,#efe0b0,#b9a066);box-shadow:0 6px 20px rgba(217,197,143,.25)}
+.brand b{font-family:var(--serif);font-weight:400;font-size:24px}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 /* login */
 #login{justify-content:space-between}
-.hello{margin-top:44px}
-.hello h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.05;letter-spacing:-.01em}
+.hello{margin-top:44px}.hello h1{font-family:var(--serif);font-weight:400;font-size:46px;line-height:1.05}
 .hello p{color:var(--mute);margin-top:10px;max-width:30ch}
 .dots{display:flex;gap:16px;justify-content:center;margin:34px 0 8px}
 .dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--gold-2);transition:.18s}
 .dot.f{background:var(--gold);border-color:var(--gold);box-shadow:0 0 14px rgba(217,197,143,.55)}
-.dots.bad{animation:shake .4s}
-@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.pinmsg{text-align:center;min-height:22px;color:var(--mute);font-size:13px}
-.pinmsg.err{color:var(--danger)}
+.dots.bad{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pinmsg{text-align:center;min-height:22px;color:var(--mute);font-size:13px}.pinmsg.err{color:var(--danger)}
 .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .key{height:64px;border-radius:20px;border:1px solid var(--line);background:rgba(16,41,31,.6);font-size:24px;font-family:var(--serif);cursor:pointer;transition:.12s}
-.key:active{background:var(--panel);transform:scale(.97)}
-.key.ghost{border-color:transparent;background:none;font-family:var(--sans);font-size:13px;color:var(--mute)}
-
-/* top bar */
+.key:active{background:var(--panel);transform:scale(.97)}.key.ghost{border-color:transparent;background:none}
+.foot{margin-top:28px;text-align:center;font-size:12.5px;color:var(--mute)}
+.foot p{max-width:34ch;margin:0 auto}
+.foot button{background:none;border:0;color:var(--gold);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;margin:8px 0 12px}
+.foot small{display:block;opacity:.7;font-size:11.5px}
+/* bar */
 .bar{display:flex;align-items:center;justify-content:space-between}
-.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:rgba(16,41,31,.6);cursor:pointer;display:grid;place-items:center}
-.iconbtn svg{width:20px;height:20px;stroke:var(--ivory);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-
-/* wallet card */
-.card{margin-top:26px;border-radius:28px;padding:26px 24px 22px;position:relative;overflow:hidden;color:var(--ink);
-  background:linear-gradient(135deg,#efe2b8 0%,#d3bd83 48%,#a98f56 100%);
-  box-shadow:0 30px 60px -24px rgba(217,197,143,.35),inset 0 1px 0 rgba(255,255,255,.5)}
-.card::before,.card::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(6,19,14,.12)}
-.card::before{width:260px;height:260px;right:-90px;top:-100px}
-.card::after{width:180px;height:180px;right:-40px;top:-60px}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:rgba(16,41,31,.6);cursor:pointer;display:grid;place-items:center;color:var(--ivory)}
+/* ticker */
+.ticker{margin:18px -22px 0;border-block:1px solid var(--line);display:flex;align-items:center;overflow:hidden;background:rgba(16,41,31,.4)}
+.live{flex:none;padding:9px 14px;font-size:12px;font-weight:700;color:var(--ok);display:flex;align-items:center;gap:7px;border-right:1px solid var(--line)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.live.off{color:var(--mute)}.live.off::before{background:var(--mute);box-shadow:none}
+.track{overflow:hidden;flex:1;white-space:nowrap}
+.belt{display:inline-flex;animation:belt 32s linear infinite}
+.ticker:hover .belt{animation-play-state:paused}
+.belt span{padding:9px 18px;font-size:13px;color:var(--mute)}.belt span b{color:var(--ivory);font-weight:600;margin-left:6px}
+@keyframes belt{to{transform:translateX(-50%)}}
+/* wallet switch */
+.sw{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:18px;border:1px solid var(--line);background:rgba(16,41,31,.55);margin-top:20px}
+.sw button,.seg button{border:0;background:none;padding:11px;border-radius:13px;font-weight:600;color:var(--mute);cursor:pointer;transition:.2s}
+.sw button.on,.seg button.on{background:linear-gradient(145deg,#efe0b0,#b9a066);color:var(--ink)}
+/* card */
+.card{margin-top:16px;border-radius:28px;padding:26px 24px 22px;position:relative;overflow:hidden;color:var(--ink);background:linear-gradient(135deg,#efe2b8,#d3bd83 48%,#a98f56);box-shadow:0 30px 60px -24px rgba(217,197,143,.35),inset 0 1px 0 rgba(255,255,255,.5);transition:filter .3s}
+.card.usd{color:var(--gold);background:linear-gradient(135deg,#1c4a37,#0f3022 55%,#0a2218);border:1px solid rgba(217,197,143,.35);box-shadow:0 30px 60px -24px rgba(32,110,76,.55),inset 0 1px 0 rgba(217,197,143,.25)}
+.card.frozen{filter:grayscale(.85) brightness(.8)}
+.card::before,.card::after{content:"";position:absolute;border-radius:50%;border:1px solid currentColor;opacity:.12}
+.card::before{width:260px;height:260px;right:-90px;top:-100px}.card::after{width:180px;height:180px;right:-40px;top:-60px}
 .card small{font-size:12.5px;font-weight:600;opacity:.7}
-.bal{font-family:var(--serif);font-size:56px;line-height:1.05;margin:6px 0 20px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px}
-.bal i{font-style:normal;font-size:26px;opacity:.7}
+.bal{font-family:var(--serif);font-size:56px;line-height:1.05;margin:6px 0 20px;display:flex;align-items:baseline;gap:8px}.bal i{font-style:normal;font-size:26px;opacity:.7}
 .cardfoot{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;font-weight:600}
 .cardfoot span{display:block;font-size:11.5px;font-weight:500;opacity:.65}
-.eye{background:none;border:0;cursor:pointer;margin-left:auto;align-self:center}
-.eye svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
-
+.eye{background:none;border:0;cursor:pointer;margin-left:auto;color:inherit;opacity:.75}
+.badge{position:absolute;right:20px;bottom:20px;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--ink);color:var(--gold)}
 /* actions */
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
-.act{border:1px solid var(--line);background:rgba(16,41,31,.55);border-radius:22px;padding:18px 8px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:600;font-size:13.5px;transition:.15s}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.act{border:1px solid var(--line);background:rgba(16,41,31,.55);border-radius:22px;padding:16px 6px 13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px;font-weight:600;font-size:13px;transition:.15s}
 .act:active{transform:scale(.97);background:var(--panel)}
-.act .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:rgba(217,197,143,.12)}
-.act svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-
-/* info */
-h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:30px 0 12px}
+.act .ic{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:rgba(217,197,143,.12);color:var(--gold)}
+h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:30px 0 12px}
 .info{border:1px solid var(--line);border-radius:22px;background:rgba(16,41,31,.45);overflow:hidden}
-.row{display:flex;justify-content:space-between;gap:16px;padding:16px 20px}
-.row+.row{border-top:1px solid var(--line)}
-.row span{color:var(--mute)}
-.row b{font-weight:600;text-align:right}
-.note{margin-top:22px;font-size:12.5px;color:var(--mute);text-align:center}
-.out{margin:auto auto 0;background:none;border:0;color:var(--mute);cursor:pointer;padding:24px 0 0;font-weight:600}
-
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 20px}.row+.row{border-top:1px solid var(--line)}
+.row span{color:var(--mute)}.row b{font-weight:600;text-align:right}
+.row small{display:block;color:var(--mute);font-size:12.5px}
+.amtc{font-weight:700;white-space:nowrap}.amtc.in{color:var(--ok)}
+.tg{flex:none;width:50px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--deep);cursor:pointer;position:relative;transition:.2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:.2s}
+.tg[aria-checked=true]{background:rgba(217,197,143,.25);border-color:var(--gold)}.tg[aria-checked=true]::after{left:23px;background:var(--gold)}
+.out{display:block;margin:20px auto 0;background:none;border:0;color:var(--mute);cursor:pointer;font-weight:600}
 /* forms */
-.title{font-family:var(--serif);font-size:38px;line-height:1.1;margin:26px 0 6px}
+.title{font-family:var(--serif);font-size:38px;line-height:1.1;margin:26px 0 6px;font-weight:400}
 .sub{color:var(--mute);margin-bottom:22px}
 .seg{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:18px;border:1px solid var(--line);background:rgba(16,41,31,.55);margin-bottom:22px}
-.seg button{border:0;background:none;padding:12px;border-radius:13px;font-weight:600;color:var(--mute);cursor:pointer;transition:.2s}
-.seg button.on{background:linear-gradient(145deg,#efe0b0,#b9a066);color:var(--ink)}
 .field{margin-bottom:16px}
-label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}
+label,.lab{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}
 .in{width:100%;height:56px;border-radius:16px;border:1px solid var(--line);background:rgba(16,41,31,.6);padding:0 16px;outline:0;transition:.15s;appearance:none;-webkit-appearance:none}
 .in:focus{border-color:var(--gold)}
 select.in{background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23d9c58f' stroke-width='1.8'><path d='M1 1l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 18px center}
 select.in option{background:var(--deep)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .amt{display:flex;align-items:center;border-radius:16px;border:1px solid var(--line);background:rgba(16,41,31,.6);padding:0 18px;height:76px}
-.amt:focus-within{border-color:var(--gold)}
-.amt span{font-family:var(--serif);font-size:28px;color:var(--gold);margin-right:10px}
+.amt:focus-within{border-color:var(--gold)}.amt span{font-family:var(--serif);font-size:28px;color:var(--gold);margin-right:10px}
 .amt input{flex:1;min-width:0;background:none;border:0;outline:0;font-family:var(--serif);font-size:38px}
 .chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer}
-.chip:active{background:var(--panel)}
-.cta{margin-top:auto;width:100%;height:60px;border:0;border-radius:20px;cursor:pointer;font-weight:700;font-size:16px;color:var(--ink);
-  background:linear-gradient(145deg,#f3e6bd,#c9b377);box-shadow:0 16px 34px -14px rgba(217,197,143,.6);transition:.15s}
-.cta:active{transform:scale(.985)}
-.spacer{flex:1;min-height:20px}
-.hide{display:none!important}
 .sources{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .src{border:1px solid var(--line);background:rgba(16,41,31,.55);border-radius:16px;padding:14px 6px;text-align:center;font-weight:600;font-size:13px;cursor:pointer}
 .src.on{border-color:var(--gold);background:rgba(217,197,143,.12);color:var(--gold)}
-
-/* toast */
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 18px);transform:translate(-50%,-140%);z-index:20;width:min(92vw,400px);
-  background:#f1ecdc;color:var(--ink);border-radius:18px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 24px 50px -10px rgba(0,0,0,.6);
-  transition:transform .45s cubic-bezier(.2,.9,.3,1.1)}
+.fx{border:1px solid var(--line);border-radius:20px;padding:18px 20px;background:rgba(16,41,31,.45);margin-bottom:16px}
+.fx .big{font-family:var(--serif);font-size:34px}.fx small{color:var(--mute);display:block}
+.spacer{flex:1;min-height:20px}
+.cta{width:100%;height:60px;border:0;border-radius:20px;cursor:pointer;font-weight:700;font-size:16px;color:var(--ink);background:linear-gradient(145deg,#f3e6bd,#c9b377);box-shadow:0 16px 34px -14px rgba(217,197,143,.6)}
+.cta:active{transform:scale(.985)}
+.avail{margin-top:10px;font-size:13px;color:var(--mute)}.avail b{color:var(--ivory);font-weight:600}
+.avail.max,.avail.max b{color:#e3a08a}
+/* toast + dialog */
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 18px);transform:translate(-50%,-140%);z-index:20;width:min(92vw,400px);background:#f1ecdc;color:var(--ink);border-radius:18px;padding:14px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 24px 50px -10px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.9,.3,1.1)}
 .toast.on{transform:translate(-50%,0)}
-.toast i{flex:none;width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center}
-.toast svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.toast b{display:block;font-size:14.5px}
-.toast span{font-size:13px;opacity:.7}
+.toast i{flex:none;width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center;color:var(--gold)}
+.toast b{display:block;font-size:14.5px}.toast span{font-size:13px;opacity:.7}
+dialog{margin:auto;width:min(92vw,420px);max-height:86vh;overflow:auto;border:1px solid var(--line);border-radius:26px;background:var(--deep);color:var(--ivory);padding:26px 24px}
+dialog::backdrop{background:rgba(3,10,7,.75);backdrop-filter:blur(4px)}
+dialog h3{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:12px}
+dialog li{margin:0 0 12px 18px;color:#cfd6ca}dialog li b{color:var(--ivory)}
+dialog .cta{margin-top:12px;height:52px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-height:700px){.key{height:54px}.hello{margin-top:22px}.hello h1{font-size:38px}}
 </style>
@@ -134,38 +130,38 @@ select.in option{background:var(--deep)}
 <body>
 <div class="app">
 
-<!-- LOGIN -->
 <section class="screen on" id="login">
   <div>
     <div class="brand"><div class="mark">M</div><b>Mukuba</b></div>
-    <div class="hello">
-      <h1>Welcome back, Suwilanji.</h1>
-      <p>Enter your 4-digit PIN to open your wallet.</p>
-    </div>
+    <div class="hello"><h1>Welcome back, Suwilanji.</h1><p>Enter your 4-digit PIN to open your wallet.</p></div>
   </div>
   <div>
     <div class="dots" id="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
-    <div class="pinmsg" id="pinmsg">Entering Wrong Pin 5 Times Will Block Your Account</div>
+    <div class="pinmsg" id="pinmsg"></div>
     <div class="pad" id="pad"></div>
+    <div class="foot" id="foot1"></div>
   </div>
 </section>
 
-<!-- HOME -->
 <section class="screen" id="home">
-  <div class="bar">
-    <div class="brand"><div class="mark">M</div><b>Mukuba</b></div>
-    <button class="iconbtn" id="lock" aria-label="Lock wallet"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+  <div class="bar"><div class="brand"><div class="mark">M</div><b>Mukuba</b></div>
+    <button class="iconbtn" id="lock" aria-label="Lock wallet"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button></div>
+  <div class="ticker"><div class="live off" id="live">Rates</div><div class="track"><div class="belt" id="belt"><span>Loading exchange rates…</span></div></div></div>
+  <div class="sw" id="sw"><button data-c="ZMW" class="on">Kwacha · ZMW</button><button data-c="USD">US Dollar · USD</button></div>
+  <div class="card" id="card">
+    <div style="display:flex;align-items:center"><small id="cl">Available balance</small>
+      <button class="eye" id="eye" aria-label="Show or hide balance"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="bal"><i id="sym">K</i><span id="bal"></span></div>
+    <div class="cardfoot"><div><span>Account holder</span>Suwilanji Puta</div><div style="text-align:right"><span>Wallet</span><b id="wn">Kwacha</b></div></div>
+    <div class="badge hide" id="fb">Frozen</div>
   </div>
-  <div class="card">
-    <div style="display:flex;align-items:center"><small>Available balance</small>
-      <button class="eye" id="eye" aria-label="Show or hide balance"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-    <div class="bal"><i>K</i><span id="bal">184,850.00</span></div>
-    <div class="cardfoot"><div><span>Account holder</span>Suwilanji Puta</div><div style="text-align:right"><span>Wallet</span>Mukuba Standard</div></div>
-  </div>
-  <div class="actions">
-    <button class="act" data-go="send"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>Send</button>
-    <button class="act" data-go="transfer"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></div>Transfer</button>
-    <button class="act" data-go="topup"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div>Top up</button>
+  <div class="actions" id="actions"></div>
+  <h2>Recent activity</h2>
+  <div class="info" id="act"></div>
+  <h2>Wallet controls</h2>
+  <div class="info">
+    <div class="row"><div><b style="display:block;text-align:left">Freeze wallet</b><small>Pause all payments instantly</small></div><button class="tg" id="frz" role="switch" aria-checked="false" aria-label="Freeze wallet"></button></div>
+    <div class="row"><div><b style="display:block;text-align:left">Auto-lock</b><small>After 2 minutes of inactivity</small></div><b style="color:var(--ok)">On</b></div>
   </div>
   <h2>Personal information</h2>
   <div class="info">
@@ -173,144 +169,147 @@ select.in option{background:var(--deep)}
     <div class="row"><span>Phone</span><b>+260 777 363 303</b></div>
     <div class="row"><span>Country</span><b>Zambia</b></div>
   </div>
-  <p class="note">Test environment. Figures shown are sample data.</p>
   <button class="out" id="out">Log out</button>
+  <div class="foot" id="foot2"></div>
 </section>
 
-<!-- PAY -->
-<section class="screen" id="pay">
-  <div class="bar"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>
-  <h1 class="title" id="payTitle">Transfer money</h1>
-  <p class="sub" id="paySub">Choose where the money goes.</p>
-  <div class="seg" id="seg"><button data-t="bank">Bank</button><button data-t="momo">Mobile money</button></div>
-
-  <div id="bankForm">
-    <div class="field"><label for="bank">Bank</label>
-      <select class="in" id="bank"><option value="">Select a bank</option></select></div>
-    <div class="field"><label for="acn">Account holder name</label><input class="in" id="acn" autocomplete="off" placeholder="Name on the account"></div>
-    <div class="two">
-      <div class="field"><label for="acc">Account number</label><input class="in" id="acc" inputmode="numeric" autocomplete="off" placeholder="0000000000"></div>
-      <div class="field"><label for="branch">Branch / sort code</label><input class="in" id="branch" autocomplete="off" placeholder="e.g. 010001"></div>
-    </div>
-    <div class="field"><label for="ref">Reference (optional)</label><input class="in" id="ref" autocomplete="off" placeholder="What is this for?"></div>
-  </div>
-
-  <div id="momoForm" class="hide">
-    <div class="field"><label>Network</label>
-      <div class="sources" id="net"><button class="src on" data-v="Airtel Money">Airtel Money</button><button class="src" data-v="MTN MoMo">MTN MoMo</button><button class="src" data-v="Zamtel Kwacha">Zamtel Kwacha</button></div></div>
-    <div class="field"><label for="num">Mobile number</label><input class="in" id="num" type="tel" inputmode="tel" autocomplete="off" placeholder="+260 97 000 0000"></div>
-  </div>
-
-  <div class="field"><label for="amt">Amount</label>
-    <div class="amt"><span>K</span><input id="amt" inputmode="decimal" placeholder="0.00" autocomplete="off"></div></div>
+<section class="screen" id="flow">
+  <div class="bar"><button class="iconbtn back" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+  <h1 class="title" id="ft"></h1><p class="sub" id="fs"></p>
+  <div id="fb2"></div>
   <div class="spacer"></div>
-  <button class="cta" id="send">Send money</button>
+  <button class="cta" id="go"></button>
 </section>
-
-<!-- TOP UP -->
-<section class="screen" id="topup">
-  <div class="bar"><button class="iconbtn back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button></div>
-  <h1 class="title">Top up balance</h1>
-  <p class="sub">Add money to your Mukuba wallet.</p>
-  <div class="field"><label>Pay from</label>
-    <div class="sources" id="tsrc"><button class="src on">Airtel Money</button><button class="src">MTN MoMo</button><button class="src">Bank card</button></div></div>
-  <div class="field"><label for="tamt">Amount</label>
-    <div class="amt"><span>K</span><input id="tamt" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
-    <div class="chips" id="chips"><button class="chip">K100</button><button class="chip">K500</button><button class="chip">K1,000</button><button class="chip">K5,000</button></div></div>
-  <div class="spacer"></div>
-  <button class="cta" id="top">Top up balance</button>
-</section>
-
 </div>
 
+<dialog id="pol" aria-labelledby="pt">
+  <h3 id="pt">Security policy</h3>
+  <ul>
+    <li><b>Your PIN is yours alone.</b> Mukuba and Vyeta Digital Solutions staff will never ask for your PIN or one-time codes.</li>
+    <li><b>Automatic lock.</b> Your wallet locks after 2 minutes without activity, or whenever you tap the lock icon.</li>
+    <li><b>Freeze anytime.</b> Use Freeze wallet to pause payments if your phone is lost or you suspect misuse.</li>
+    <li><b>Check every payee.</b> Confirm names, account numbers and mobile numbers before you send. Mobile money and bank transfers can be hard to reverse.</li>
+    <li><b>Report problems fast.</b> If you see activity you don’t recognise, freeze the wallet and contact Vyeta Digital Solutions support.</li>
+    <li><b>Exchange rates are indicative.</b> Rates shown are for information and may differ from the rate applied to a conversion.</li>
+  </ul>
+  <button class="cta" id="polx">Close</button>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite">
-  <i><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L4 17l3 3 5.7-5.7a4 4 0 0 0 5-5l-2.4 2.4-2.3-.7-.7-2.3z"/></svg></i>
-  <div><b>System under maintenance</b><span>Please try again later.</span></div>
+  <i><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L4 17l3 3 5.7-5.7a4 4 0 0 0 5-5l-2.4 2.4-2.3-.7-.7-2.3z"/></svg></i>
+  <div><b id="tt">System under maintenance</b><span id="tm">Please try again later.</span></div>
 </div>
 
 <script>
 (function(){
-  var PIN='1234', pin='', hidden=false;
-  var $=function(s,r){return (r||document).querySelector(s)};
-  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var PIN='1234',pin='',hidden=false,frozen=false,cur='ZMW',rate=null,flow='',idle;
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var SYM={ZMW:'K',USD:'$'},BAL={ZMW:24850,USD:1320.5},NAME={ZMW:'Kwacha',USD:'US Dollar'};
+var fmt=function(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var ICON={
+send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+bank:'<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+swap:'<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',
+bill:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+req:'<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>'};
+var ACTIONS=[['momo','Send','send'],['bank','Transfer','bank'],['topup','Top up','plus'],['exchange','Exchange','swap'],['bills','Pay bills','bill'],['request','Request','req']];
+$('#actions').innerHTML=ACTIONS.map(function(a){return '<button class="act" data-f="'+a[0]+'"><div class="ic"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px">'+ICON[a[2]]+'</svg></div>'+a[1]+'</button>'}).join('');
 
-  /* screens */
-  function show(id){
-    $$('.screen').forEach(function(s){s.classList.remove('on','enter')});
-    var el=$('#'+id); el.classList.add('on','enter'); window.scrollTo(0,0);
-  }
+/* footers */
+var FOOT='<p>Mukuba will never ask for your PIN or one-time codes. Your wallet locks automatically when idle.</p><button type="button" class="pol">Read our security policy</button><small>© 2026 Mukuba Wallet · Powered by Vyeta Digital Solutions</small>';
+$('#foot1').innerHTML=FOOT;$('#foot2').innerHTML=FOOT;
+$$('.pol').forEach(function(b){b.addEventListener('click',function(){$('#pol').showModal()})});
+$('#polx').addEventListener('click',function(){$('#pol').close()});
 
-  /* PIN pad */
-  var pad=$('#pad'), keys=['1','2','3','4','5','6','7','8','9','','0','⌫'];
-  keys.forEach(function(k){
-    var b=document.createElement('button');
-    b.className='key'+(k===''?' ghost':'');
-    b.textContent=k; b.type='button';
-    if(k==='')b.disabled=true;
-    if(k==='⌫')b.setAttribute('aria-label','Delete');
-    b.addEventListener('click',function(){ if(k==='⌫')pin=pin.slice(0,-1); else if(k!=='')pin+=k; draw(); if(pin.length===4)check(); });
-    pad.appendChild(b);
-  });
-  function draw(){ $$('.dot').forEach(function(d,i){d.classList.toggle('f',i<pin.length)}); }
-  function check(){
-    if(pin===PIN){ setTimeout(function(){pin='';draw();$('#pinmsg').textContent='Test PIN: 1234';$('#pinmsg').className='pinmsg';show('home')},180); }
-    else{
-      var d=$('#dots'); d.classList.add('bad'); $('#pinmsg').textContent='Incorrect PIN. Try again.'; $('#pinmsg').className='pinmsg err';
-      setTimeout(function(){d.classList.remove('bad');pin='';draw()},420);
-    }
-  }
-  document.addEventListener('keydown',function(e){
-    if(!$('#login').classList.contains('on'))return;
-    if(/^\d$/.test(e.key)&&pin.length<4){pin+=e.key;draw();if(pin.length===4)check();}
-    else if(e.key==='Backspace'){pin=pin.slice(0,-1);draw();}
-  });
+/* nav */
+function show(id){$$('.screen').forEach(function(s){s.classList.remove('on')});$('#'+id).classList.add('on');window.scrollTo(0,0)}
+function lock(){pin='';draw();show('login');$('#pinmsg').textContent='';$('#pinmsg').className='pinmsg'}
+$('#lock').addEventListener('click',lock);$('#out').addEventListener('click',lock);
+$$('.back').forEach(function(b){b.addEventListener('click',function(){show('home')})});
+function bump(){clearTimeout(idle);idle=setTimeout(function(){if(!$('#login').classList.contains('on')){$('#pol').open&&$('#pol').close();lock()}},120000)}
+['pointerdown','keydown','scroll','touchstart'].forEach(function(e){document.addEventListener(e,bump,{passive:true})});bump();
 
-  /* balance visibility */
-  $('#eye').addEventListener('click',function(){
-    hidden=!hidden; $('#bal').textContent=hidden?'••••••':'24,850.00';
-  });
-  $('#lock').addEventListener('click',lock); $('#out').addEventListener('click',lock);
-  function lock(){ pin=''; draw(); show('login'); }
+/* PIN */
+['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
+ var b=document.createElement('button');b.type='button';b.className='key'+(k===''?' ghost':'');b.textContent=k;if(k==='')b.disabled=true;if(k==='⌫')b.setAttribute('aria-label','Delete');
+ b.addEventListener('click',function(){key(k)});$('#pad').appendChild(b)});
+function key(k){if(k==='⌫')pin=pin.slice(0,-1);else if(k!==''&&pin.length<4)pin+=k;draw();if(pin.length===4)check()}
+function draw(){$$('.dot').forEach(function(d,i){d.classList.toggle('f',i<pin.length)})}
+function check(){
+ if(pin===PIN){setTimeout(function(){pin='';draw();render();show('home')},180)}
+ else{var d=$('#dots');d.classList.add('bad');$('#pinmsg').textContent='Incorrect PIN. Try again.';$('#pinmsg').className='pinmsg err';setTimeout(function(){d.classList.remove('bad');pin='';draw()},420)}}
+document.addEventListener('keydown',function(e){if(!$('#login').classList.contains('on'))return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫')});
 
-  /* banks */
-  ['Zanaco','Stanbic Bank Zambia','Absa Bank Zambia','FNB Zambia','Standard Chartered Zambia','Indo-Zambia Bank','Access Bank Zambia','Ecobank Zambia','First Capital Bank','United Bank for Africa','Investrust Bank','Citibank Zambia'].forEach(function(n){
-    var o=document.createElement('option'); o.value=n; o.textContent=n; $('#bank').appendChild(o);
-  });
+/* home render */
+var TX={ZMW:[['Airtel Money top-up','Today','+',1000],['ZESCO prepaid units','Yesterday','-',350],['Transfer to Zanaco','Mon','-',2500],['Received via MTN MoMo','Sun','+',800]],
+USD:[['Card top-up','Today','+',500],['Exchange from Kwacha','Yesterday','+',120],['Transfer to Stanbic','Tue','-',200]]};
+function render(){
+ $('#sym').textContent=SYM[cur];$('#bal').textContent=hidden?'••••••':fmt(BAL[cur]);$('#wn').textContent=NAME[cur];
+ $('#card').classList.toggle('usd',cur==='USD');$('#card').classList.toggle('frozen',frozen);$('#fb').classList.toggle('hide',!frozen);
+ $$('#sw button').forEach(function(b){b.classList.toggle('on',b.dataset.c===cur)});
+ $('#act').innerHTML=TX[cur].map(function(t){return '<div class="row"><div><b style="display:block;text-align:left">'+t[0]+'</b><small>'+t[1]+' · sample</small></div><span class="amtc '+(t[2]==='+'?'in':'')+'" style="color:'+(t[2]==='+'?'':'var(--ivory)')+'">'+(t[2]==='+'?'+':'−')+SYM[cur]+fmt(t[3])+'</span></div>'}).join('')}
+$$('#sw button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.c;render()})});
+$('#eye').addEventListener('click',function(){hidden=!hidden;render()});
+$('#frz').addEventListener('click',function(){frozen=!frozen;this.setAttribute('aria-checked',frozen);render();toast(frozen?'Wallet frozen':'Wallet unfrozen',frozen?'Payments are paused until you unfreeze.':'Payments are available again.')});
 
-  /* pay screen */
-  function setType(t){
-    $$('#seg button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t)});
-    $('#bankForm').classList.toggle('hide',t!=='bank');
-    $('#momoForm').classList.toggle('hide',t!=='momo');
-    $('#payTitle').textContent=t==='bank'?'Transfer to a bank':'Send to mobile money';
-    $('#paySub').textContent=t==='bank'?'Enter the payee’s bank details.':'Enter the payee’s mobile number.';
-    $('#send').textContent=t==='bank'?'Transfer money':'Send money';
-  }
-  $$('#seg button').forEach(function(b){b.addEventListener('click',function(){setType(b.dataset.t)})});
-  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){
-    var g=b.dataset.go;
-    if(g==='topup'){show('topup');return;}
-    setType(g==='send'?'momo':'bank'); show('pay');
-  })});
-  $$('.back').forEach(function(b){b.addEventListener('click',function(){show('home')})});
+/* toast */
+var tt;function toast(a,b){$('#tt').textContent=a||'System under maintenance';$('#tm').textContent=b||'Please try again later.';var t=$('#toast');t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},3200)}
+var SPEND={momo:1,bank:1,bills:1,exchange:1};
+function clean(v){var p=v.replace(/[^\d.]/g,'').split('.');return p.length>1?p[0]+'.'+p.slice(1).join('').slice(0,2):p[0]}
+function limit(){var i=$('#a'),v=clean(i.value),n=parseFloat(v)||0,over=n>BAL[cur];
+ if(over){n=Math.floor(BAL[cur]*100)/100;v=String(n)}i.value=v;
+ var el=$('#av');el.className='avail'+(over?' max':'');
+ el.innerHTML=(over?'Maximum reached. ':'')+'Available <b>'+SYM[cur]+fmt(BAL[cur])+'</b> · Remaining <b>'+SYM[cur]+fmt(BAL[cur]-n)+'</b>';
+ if(flow==='exchange')calc()}
+function bindLimit(){$('#a').closest('.field').insertAdjacentHTML('beforeend','<p class="avail" id="av"></p>');$('#a').addEventListener('input',limit);limit()}
+function act(){
+ if(frozen){toast('Wallet is frozen','Unfreeze it to continue.');return}
+ var n=parseFloat($('#a').value)||0;
+ if(!n){toast('Enter an amount','The amount must be greater than zero.');return}
+ if(SPEND[flow]&&n>BAL[cur]){toast('Insufficient balance','Available: '+SYM[cur]+fmt(BAL[cur]));return}
+ toast()}
 
-  /* source pickers */
-  function single(sel){ $$(sel+' .src').forEach(function(b){b.addEventListener('click',function(){
-    $$(sel+' .src').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
-  })}); }
-  single('#net'); single('#tsrc');
-  $$('#chips .chip').forEach(function(c){c.addEventListener('click',function(){
-    $('#tamt').value=c.textContent.replace(/[^\d]/g,'');
-  })});
+/* flows */
+var BANKS=['Zanaco','Stanbic Bank Zambia','Absa Bank Zambia','FNB Zambia','Standard Chartered Zambia','Indo-Zambia Bank','Access Bank Zambia','Ecobank Zambia','First Capital Bank','United Bank for Africa','Investrust Bank','Citibank Zambia'];
+var BILLS=['ZESCO prepaid','Lusaka Water','DStv Zambia','GOtv Zambia','Airtel airtime','MTN airtime','Zamtel airtime'];
+function chips(id,arr){return '<div class="field"><span class="lab">'+arguments[2]+'</span><div class="sources" id="'+id+'">'+arr.map(function(x,i){return '<button type="button" class="src'+(i?'':' on')+'">'+x+'</button>'}).join('')+'</div></div>'}
+function sel(id,l,arr){return '<div class="field"><label for="'+id+'">'+l+'</label><select class="in" id="'+id+'"><option value="">Select</option>'+arr.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select></div>'}
+function inp(id,l,p,m){return '<div class="field"><label for="'+id+'">'+l+'</label><input class="in" id="'+id+'" placeholder="'+p+'" autocomplete="off"'+(m?' inputmode="'+m+'"':'')+'></div>'}
+function amt(id,l){return '<div class="field"><label for="'+id+'">'+(l||'Amount')+'</label><div class="amt"><span>'+SYM[cur]+'</span><input id="'+id+'" inputmode="decimal" placeholder="0.00" autocomplete="off"></div></div>'}
+var F={
+momo:function(){return ['Send to mobile money','Enter the payee’s mobile number.','Send money',chips('net',['Airtel Money','MTN MoMo','Zamtel Kwacha'],'Network')+inp('num','Mobile number','+260 97 000 0000','tel')+amt('a'),1]},
+bank:function(){return ['Transfer to a bank','Enter the payee’s bank details.','Transfer money',sel('bk','Bank',BANKS)+inp('hn','Account holder name','Name on the account')+'<div class="two">'+inp('ac','Account number','0000000000','numeric')+inp('br','Branch / sort code','e.g. 010001')+'</div>'+inp('rf','Reference (optional)','What is this for?')+amt('a'),1]},
+topup:function(){return ['Top up balance','Add money to your '+NAME[cur]+' wallet.','Top up balance',chips('src',['Airtel Money','MTN MoMo','Bank card'],'Pay from')+amt('a')+'<div class="chips" id="q">'+(cur==='ZMW'?[100,500,1000,5000]:[20,50,100,500]).map(function(n){return '<button type="button" class="chip">'+SYM[cur]+n.toLocaleString()+'</button>'}).join('')+'</div>']},
+bills:function(){return ['Pay bills','Utilities, TV and airtime.','Pay bill',sel('pv','Provider',BILLS)+inp('ref','Account, meter or phone number','Enter number','numeric')+amt('a')]},
+request:function(){return ['Request money','Ask someone to pay into your '+NAME[cur]+' wallet.','Send request',inp('from','Their mobile number','+260 97 000 0000','tel')+amt('a')+inp('nt','Note (optional)','What is it for?')]},
+exchange:function(){var o=cur==='ZMW'?'USD':'ZMW';return ['Exchange currency','Convert between your two wallets.','Convert',
+ '<div class="fx"><small>From '+NAME[cur]+' to '+NAME[o]+'</small><div class="big" id="r">'+rateText()+'</div></div>'+amt('a','Amount to convert ('+cur+')')+'<div class="fx"><small>You receive (approx.)</small><div class="big" id="g">'+SYM[o]+'0.00</div></div>']}};
+function rateText(){return rate?'$1 = K'+rate.ZMW.toFixed(2):'Rate unavailable'}
+$$('[data-f]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.f)})});
+function open(k){
+ flow=k;var d=F[k]();$('#ft').textContent=d[0];$('#fs').textContent=d[1];$('#go').textContent=d[2];
+ $('#fb2').innerHTML=(d[4]?'<div class="seg" id="seg"><button data-t="momo">Mobile money</button><button data-t="bank">Bank</button></div>':'')+d[3];
+ var s=$('#seg');if(s){$$('#seg button').forEach(function(x){x.classList.toggle('on',x.dataset.t===k);x.addEventListener('click',function(){open(x.dataset.t)})})}
+ $$('#fb2 .sources').forEach(function(g){$$('.src',g).forEach(function(b){b.addEventListener('click',function(){$$('.src',g).forEach(function(x){x.classList.remove('on')});b.classList.add('on')})})});
+ $$('#q .chip').forEach(function(c){c.addEventListener('click',function(){$('#a').value=c.textContent.replace(/[^\d]/g,'')})});
+ if(k==='exchange')$('#a').addEventListener('input',calc);
+ if(SPEND[k])bindLimit();
+ show('flow')}
+function calc(){var v=parseFloat($('#a').value)||0,o=cur==='ZMW'?'USD':'ZMW';
+ $('#g').textContent=rate?SYM[o]+fmt(cur==='USD'?v*rate.ZMW:v/rate.ZMW):'Rate unavailable'}
+$('#go').addEventListener('click',act);
 
-  /* toast */
-  var tt;
-  function toast(){
-    var t=$('#toast'); t.classList.add('on'); clearTimeout(tt);
-    tt=setTimeout(function(){t.classList.remove('on')},3200);
-  }
-  $('#send').addEventListener('click',toast);
-  $('#top').addEventListener('click',toast);
+/* live rates */
+function loadRates(){
+ fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.rates||!d.rates.ZMW)throw 0;rate=d.rates;
+  var z=rate.ZMW,items=[['USD/ZMW',z],['EUR/ZMW',z/rate.EUR],['GBP/ZMW',z/rate.GBP],['ZAR/ZMW',z/rate.ZAR],['ZMW/USD',1/z]].map(function(x){return '<span>'+x[0]+'<b>'+x[1].toFixed(x[0]==='ZMW/USD'?4:2)+'</b></span>'}).join('');
+  $('#belt').innerHTML=items+items;$('#live').textContent='Live';$('#live').classList.remove('off');
+  var r=$('#r');if(r)r.textContent=rateText();
+ }).catch(function(){$('#live').textContent='Offline';$('#live').classList.add('off');if(!rate)$('#belt').innerHTML='<span>Exchange rates unavailable. Retrying…</span>'})}
+loadRates();setInterval(loadRates,300000);
+render();
 })();
 </script>
 </body>
