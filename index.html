@@ -232,7 +232,7 @@ var ACTIONS=[['momo','Send','send'],['bank','Transfer','bank'],['topup','Top up'
 $('#actions').innerHTML=ACTIONS.map(function(a){return '<button class="act" data-f="'+a[0]+'"><div class="ic"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px">'+ICON[a[2]]+'</svg></div>'+a[1]+'</button>'}).join('');
 
 /* footers */
-var FOOT='<p>Mukuba will never ask for your PIN or one-time codes. Your wallet locks automatically when idle.</p><button type="button" class="pol">Read our security policy</button><small>© 2026 Mukuba Wallet · build 18-Dec-D</small>';
+var FOOT='<p>Mukuba will never ask for your PIN or one-time codes. Your wallet locks automatically when idle.</p><button type="button" class="pol">Read our security policy</button><small>© 2026 Mukuba Wallet · build 18-Dec-E</small>';
 $('#foot1').innerHTML=FOOT;$('#foot2').innerHTML=FOOT;
 $$('.pol').forEach(function(b){b.addEventListener('click',function(){$('#pol').showModal()})});
 $('#polx').addEventListener('click',function(){$('#pol').close()});
@@ -271,7 +271,7 @@ function render(){
  $('#sym').textContent=SYM[cur];$('#bal').textContent=hidden?'••••••':fmt(BAL[cur]);$('#wn').textContent=NAME[cur];
  $('#card').classList.toggle('usd',cur==='USD');$('#card').classList.toggle('frozen',frozen);$('#fb').classList.toggle('hide',!frozen);
  $$('#sw button').forEach(function(b){b.classList.toggle('on',b.dataset.c===cur)});
- $('#act').innerHTML=TX[cur].slice(0,6).map(function(t){return '<div class="row"><div><b style="display:block;text-align:left">'+t[0]+'</b><small>'+t[1]+(t[1]==='Just now'?'':' · sample')+'</small></div><span class="amtc '+(t[2]==='+'?'pos':'')+'" style="color:'+(t[2]==='+'?'':'var(--ivory)')+'">'+(t[2]==='+'?'+':'−')+SYM[cur]+fmt(t[3])+'</span></div>'}).join('')}
+ $('#act').innerHTML=TX[cur].slice(0,6).map(function(t){return '<div class="row"><div><b style="display:block;text-align:left">'+t[0]+'</b><small>'+t[1]+(t[4]?' · Pending':(t[1]==='Just now'?'':' · sample'))+'</small></div><span class="amtc '+(t[2]==='+'?'pos':'')+'" style="color:'+(t[2]==='+'?'':'var(--ivory)')+'">'+(t[2]==='+'?'+':'−')+SYM[cur]+fmt(t[3])+'</span></div>'}).join('')}
 $$('#sw button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.c;render()})});
 $('#rst').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
 $('#eye').addEventListener('click',function(){hidden=!hidden;render()});
@@ -293,7 +293,16 @@ function act(){
  if(!n){toast('Enter an amount','The amount must be greater than zero.');return}
  if(SPEND[flow]&&n>BAL[cur]){toast('Insufficient balance','Available: '+SYM[cur]+fmt(BAL[cur]));return}
  if(flow==='exchange'){convert(n);return}
- toast()}
+ var A=SYM[cur]+fmt(n),V=function(id){var e=$('#'+id);return e?e.value.trim():''},G=function(id){var e=$('#'+id+' .on');return e?e.textContent:''},nm,sg='-';
+ if(flow==='momo')nm=G('net')+(V('num')?' · '+V('num'):'');
+ else if(flow==='bank')nm=(V('bk')||'Bank transfer')+(V('hn')?' · '+V('hn'):'');
+ else if(flow==='bills')nm=V('pv')||'Bill payment';
+ else if(flow==='topup'){nm='Top up · '+G('src');sg='+'}
+ else{nm='Request'+(V('from')?' · '+V('from'):'');sg='+'}
+ if(sg==='-')BAL[cur]=Math.round((BAL[cur]-n)*100)/100;
+ TX[cur].unshift([nm,'Just now',sg,n,1]);save();render();show('home');
+ if(flow==='request')toast('Request sent','Your request for '+A+' is pending.');
+ else toast('Success · Pending','Your '+A+(flow==='topup'?' top up':' payment')+' is being processed.')}
 function convert(n){
  if(!rate){toast('Rate unavailable','Check your connection and try again.');return}
  var o=cur==='ZMW'?'USD':'ZMW',got=Math.round((cur==='ZMW'?n/rate.ZMW:n*rate.ZMW)*100)/100;
