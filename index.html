@@ -85,9 +85,8 @@ h2{font-family:var(--serif);font-weight:400;font-size:28px;margin:30px 0 12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 20px}.row+.row{border-top:1px solid var(--line)}
 .row span{color:var(--mute)}.row b{font-weight:600;text-align:right}
 .row small{display:block;color:var(--mute);font-size:12.5px}
-.amtc{font-weight:700;white-space:nowrap}.amtc.pos{color:var(--ok)}
+.amtc{font-weight:700;white-space:nowrap}.amtc.pos{color:var(--ok)}.amtc.fail{color:#e3a08a!important;text-decoration:line-through}
 .tg{flex:none;width:50px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--deep);cursor:pointer;position:relative;transition:.2s}
-#rst::after{display:none}
 .tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:.2s}
 .tg[aria-checked=true]{background:rgba(217,197,143,.25);border-color:var(--gold)}.tg[aria-checked=true]::after{left:23px;background:var(--gold)}
 .out{display:block;margin:20px auto 0;background:none;border:0;color:var(--mute);cursor:pointer;font-weight:600}
@@ -174,7 +173,6 @@ window.addEventListener('error',function(e){var d=document.createElement('div');
   <div class="info">
     <div class="row"><div><b style="display:block;text-align:left">Freeze wallet</b><small>Pause all payments instantly</small></div><button class="tg" id="frz" role="switch" aria-checked="false" aria-label="Freeze wallet"></button></div>
     <div class="row"><div><b style="display:block;text-align:left">Auto-lock</b><small>After 2 minutes of inactivity</small></div><b style="color:var(--ok)">On</b></div>
-    <div class="row"><div><b style="display:block;text-align:left">Reset demo data</b><small>Restore the starting balances</small></div><button class="tg" id="rst" aria-label="Reset demo data" style="width:auto;height:auto;padding:8px 14px;border-radius:12px;color:var(--gold);font-weight:600;font-size:13px">Reset</button></div>
   </div>
   <h2>Personal information</h2>
   <div class="info">
@@ -232,127 +230,11 @@ var ACTIONS=[['momo','Send','send'],['bank','Transfer','bank'],['topup','Top up'
 $('#actions').innerHTML=ACTIONS.map(function(a){return '<button class="act" data-f="'+a[0]+'"><div class="ic"><svg class="i" viewBox="0 0 24 24" style="width:22px;height:22px">'+ICON[a[2]]+'</svg></div>'+a[1]+'</button>'}).join('');
 
 /* footers */
-var FOOT='<p>Mukuba will never ask for your PIN or one-time codes. Your wallet locks automatically when idle.</p><button type="button" class="pol">Read our security policy</button><small>© 2026 Mukuba Wallet · build 18-Dec-E</small>';
+var FOOT='<p>Mukuba will never ask for your PIN or one-time codes. Your wallet locks automatically when idle.</p><button type="button" class="pol">Read our security policy</button><small>© 2026 Mukuba Wallet · build 18-Dec-G</small>';
 $('#foot1').innerHTML=FOOT;$('#foot2').innerHTML=FOOT;
 $$('.pol').forEach(function(b){b.addEventListener('click',function(){$('#pol').showModal()})});
 $('#polx').addEventListener('click',function(){$('#pol').close()});
 
 /* nav */
 function show(id){$$('.screen').forEach(function(s){s.classList.remove('on')});$('#'+id).classList.add('on');window.scrollTo(0,0)}
-function lock(){pin='';draw();$('#ph').value='';show('login');$('#pinmsg').textContent='';$('#pinmsg').className='pinmsg'}
-$('#lock').addEventListener('click',lock);$('#out').addEventListener('click',lock);
-$$('.back').forEach(function(b){b.addEventListener('click',function(){show('home')})});
-function bump(){clearTimeout(idle);idle=setTimeout(function(){if(!$('#login').classList.contains('on')){$('#pol').open&&$('#pol').close();lock()}},120000)}
-['pointerdown','keydown','scroll','touchstart'].forEach(function(e){document.addEventListener(e,bump,{passive:true})});bump();
-
-/* PIN */
-['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
- var b=document.createElement('button');b.type='button';b.className='key'+(k===''?' ghost':'');b.textContent=k;if(k==='')b.disabled=true;if(k==='⌫')b.setAttribute('aria-label','Delete');
- b.addEventListener('click',function(){key(k)});$('#pad').appendChild(b)});
-function key(k){if(k==='⌫')pin=pin.slice(0,-1);else if(k!==''&&pin.length<4)pin+=k;draw()}
-function draw(){$$('.dot').forEach(function(d,i){d.classList.toggle('f',i<pin.length)})}
-function norm(v){v=v.replace(/[\s\-()]/g,'');if(v.indexOf('+260')===0)v='0'+v.slice(4);else if(v.length===12&&v.indexOf('260')===0)v='0'+v.slice(3);else if(v.length===9)v='0'+v;return v}
-function check(){
- var m=$('#pinmsg');
- if(!$('#ph').value||pin.length<4){m.textContent='Enter your number and 4-digit PIN.';m.className='pinmsg err';return}
- if(NUMS.indexOf(norm($('#ph').value))>-1&&pin===PIN){m.textContent='';m.className='pinmsg';$('#ph').value='';setTimeout(function(){pin='';draw();render();show('home')},180)}
- else{var d=$('#dots');d.classList.add('bad');m.textContent=norm($('#ph').value)===BLOCKED?'Unauthorized Access, Please contact Primary Account Holder':'Incorrect number or PIN. Try again.';m.className='pinmsg err';setTimeout(function(){d.classList.remove('bad');pin='';draw()},420)}}
-$('#signin').addEventListener('click',check);
-$('#signup').addEventListener('click',function(){toast()});
-document.addEventListener('keydown',function(e){if(!$('#login').classList.contains('on'))return;if(e.key==='Enter'){check();return}if(document.activeElement&&document.activeElement.tagName==='INPUT')return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('⌫')});
-
-/* home render */
-var TX={ZMW:[['Airtel Money top-up','Today','+',1000],['ZESCO prepaid units','Yesterday','-',350],['Transfer to Zanaco','Mon','-',2500],['Received via MTN MoMo','Sun','+',800]],
-USD:[['Card top-up','Today','+',500],['Exchange from Kwacha','Yesterday','+',120],['Transfer to Stanbic','Tue','-',200]]};
-var KEY='mukuba_demo_v1';
-function save(){try{localStorage.setItem(KEY,JSON.stringify({BAL:BAL,TX:TX,frozen:frozen}))}catch(e){}}
-(function(){try{var d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.BAL&&d.TX){BAL.ZMW=d.BAL.ZMW;BAL.USD=d.BAL.USD;TX.ZMW=d.TX.ZMW;TX.USD=d.TX.USD;frozen=!!d.frozen;$('#frz').setAttribute('aria-checked',frozen)}}catch(e){}})();
-function render(){
- $('#sym').textContent=SYM[cur];$('#bal').textContent=hidden?'••••••':fmt(BAL[cur]);$('#wn').textContent=NAME[cur];
- $('#card').classList.toggle('usd',cur==='USD');$('#card').classList.toggle('frozen',frozen);$('#fb').classList.toggle('hide',!frozen);
- $$('#sw button').forEach(function(b){b.classList.toggle('on',b.dataset.c===cur)});
- $('#act').innerHTML=TX[cur].slice(0,6).map(function(t){return '<div class="row"><div><b style="display:block;text-align:left">'+t[0]+'</b><small>'+t[1]+(t[4]?' · Pending':(t[1]==='Just now'?'':' · sample'))+'</small></div><span class="amtc '+(t[2]==='+'?'pos':'')+'" style="color:'+(t[2]==='+'?'':'var(--ivory)')+'">'+(t[2]==='+'?'+':'−')+SYM[cur]+fmt(t[3])+'</span></div>'}).join('')}
-$$('#sw button').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.c;render()})});
-$('#rst').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
-$('#eye').addEventListener('click',function(){hidden=!hidden;render()});
-$('#frz').addEventListener('click',function(){frozen=!frozen;this.setAttribute('aria-checked',frozen);save();render();toast(frozen?'Wallet frozen':'Wallet unfrozen',frozen?'Payments are paused until you unfreeze.':'Payments are available again.')});
-
-/* toast */
-var tt;function toast(a,b){$('#tt').textContent=a||'System under maintenance';$('#tm').textContent=b||'Please try again later.';var t=$('#toast');t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},3200)}
-var SPEND={momo:1,bank:1,bills:1,exchange:1};
-function clean(v){var p=v.replace(/[^\d.]/g,'').split('.');return p.length>1?p[0]+'.'+p.slice(1).join('').slice(0,2):p[0]}
-function limit(){var i=$('#a'),v=clean(i.value),n=parseFloat(v)||0,over=n>BAL[cur];
- if(over){n=Math.floor(BAL[cur]*100)/100;v=String(n)}i.value=v;
- var el=$('#av');el.className='avail'+(over?' max':'');
- el.innerHTML=(over?'Maximum reached. ':'')+'Available <b>'+SYM[cur]+fmt(BAL[cur])+'</b> · Remaining <b>'+SYM[cur]+fmt(BAL[cur]-n)+'</b>';
- if(flow==='exchange')calc()}
-function bindLimit(){$('#a').closest('.field').insertAdjacentHTML('beforeend','<p class="avail" id="av"></p>');$('#a').addEventListener('input',limit);limit()}
-function act(){
- if(frozen){toast('Wallet is frozen','Unfreeze it to continue.');return}
- var n=parseFloat($('#a').value)||0;
- if(!n){toast('Enter an amount','The amount must be greater than zero.');return}
- if(SPEND[flow]&&n>BAL[cur]){toast('Insufficient balance','Available: '+SYM[cur]+fmt(BAL[cur]));return}
- if(flow==='exchange'){convert(n);return}
- var A=SYM[cur]+fmt(n),V=function(id){var e=$('#'+id);return e?e.value.trim():''},G=function(id){var e=$('#'+id+' .on');return e?e.textContent:''},nm,sg='-';
- if(flow==='momo')nm=G('net')+(V('num')?' · '+V('num'):'');
- else if(flow==='bank')nm=(V('bk')||'Bank transfer')+(V('hn')?' · '+V('hn'):'');
- else if(flow==='bills')nm=V('pv')||'Bill payment';
- else if(flow==='topup'){nm='Top up · '+G('src');sg='+'}
- else{nm='Request'+(V('from')?' · '+V('from'):'');sg='+'}
- if(sg==='-')BAL[cur]=Math.round((BAL[cur]-n)*100)/100;
- TX[cur].unshift([nm,'Just now',sg,n,1]);save();render();show('home');
- if(flow==='request')toast('Request sent','Your request for '+A+' is pending.');
- else toast('Success · Pending','Your '+A+(flow==='topup'?' top up':' payment')+' is being processed.')}
-function convert(n){
- if(!rate){toast('Rate unavailable','Check your connection and try again.');return}
- var o=cur==='ZMW'?'USD':'ZMW',got=Math.round((cur==='ZMW'?n/rate.ZMW:n*rate.ZMW)*100)/100;
- if(!got){toast('Amount too small','Enter a larger amount.');return}
- BAL[cur]=Math.round((BAL[cur]-n)*100)/100;BAL[o]=Math.round((BAL[o]+got)*100)/100;
- TX[cur].unshift(['Exchange to '+NAME[o],'Just now','-',n]);TX[o].unshift(['Exchange from '+NAME[cur],'Just now','+',got]);save();
- render();show('home');toast('Money moved',SYM[cur]+fmt(n)+' → '+SYM[o]+fmt(got))}
-
-/* flows */
-var BANKS=['Zanaco','Stanbic Bank Zambia','Absa Bank Zambia','FNB Zambia','Standard Chartered Zambia','Indo-Zambia Bank','Access Bank Zambia','Ecobank Zambia','First Capital Bank','United Bank for Africa','Investrust Bank','Citibank Zambia'];
-var BILLS=['ZESCO prepaid','Lusaka Water','DStv Zambia','GOtv Zambia','Airtel airtime','MTN airtime','Zamtel airtime'];
-function chips(id,arr){return '<div class="field"><span class="lab">'+arguments[2]+'</span><div class="sources" id="'+id+'">'+arr.map(function(x,i){return '<button type="button" class="src'+(i?'':' on')+'">'+x+'</button>'}).join('')+'</div></div>'}
-function sel(id,l,arr){return '<div class="field"><label for="'+id+'">'+l+'</label><select class="in" id="'+id+'"><option value="">Select</option>'+arr.map(function(x){return '<option>'+x+'</option>'}).join('')+'</select></div>'}
-function inp(id,l,p,m){return '<div class="field"><label for="'+id+'">'+l+'</label><input class="in" id="'+id+'" placeholder="'+p+'" autocomplete="off"'+(m?' inputmode="'+m+'"':'')+'></div>'}
-function amt(id,l){return '<div class="field"><label for="'+id+'">'+(l||'Amount')+'</label><div class="amt"><span>'+SYM[cur]+'</span><input id="'+id+'" inputmode="decimal" placeholder="0.00" autocomplete="off"></div></div>'}
-var F={
-momo:function(){return ['Send to mobile money','Enter the payee’s mobile number.','Send money',chips('net',['Airtel Money','MTN MoMo','Zamtel Kwacha'],'Network')+inp('num','Mobile number','+260 97 000 0000','tel')+amt('a'),1]},
-bank:function(){return ['Transfer to a bank','Enter the payee’s bank details.','Transfer money',sel('bk','Bank',BANKS)+inp('hn','Account holder name','Name on the account')+'<div class="two">'+inp('ac','Account number','0000000000','numeric')+inp('br','Branch / sort code','e.g. 010001')+'</div>'+inp('rf','Reference (optional)','What is this for?')+amt('a'),1]},
-topup:function(){return ['Top up balance','Add money to your '+NAME[cur]+' wallet.','Top up balance',chips('src',['Airtel Money','MTN MoMo','Bank card'],'Pay from')+amt('a')+'<div class="chips" id="q">'+(cur==='ZMW'?[100,500,1000,5000]:[20,50,100,500]).map(function(n){return '<button type="button" class="chip">'+SYM[cur]+n.toLocaleString()+'</button>'}).join('')+'</div>']},
-bills:function(){return ['Pay bills','Utilities, TV and airtime.','Pay bill',sel('pv','Provider',BILLS)+inp('ref','Account, meter or phone number','Enter number','numeric')+amt('a')]},
-request:function(){return ['Request money','Ask someone to pay into your '+NAME[cur]+' wallet.','Send request',inp('from','Their mobile number','+260 97 000 0000','tel')+amt('a')+inp('nt','Note (optional)','What is it for?')]},
-exchange:function(){var o=cur==='ZMW'?'USD':'ZMW';return ['Exchange currency','Move money between your Kwacha and USD wallets.','Convert',
- '<div class="seg" id="xs"><button type="button" data-x="ZMW">Kwacha → USD</button><button type="button" data-x="USD">USD → Kwacha</button></div><div class="fx"><small>From '+NAME[cur]+' to '+NAME[o]+'</small><div class="big" id="r">'+rateText()+'</div></div>'+amt('a','Amount to convert ('+cur+')')+'<div class="fx"><small>You receive (approx.)</small><div class="big" id="g">'+SYM[o]+'0.00</div></div>']}};
-function rateText(){return rate?'$1 = K'+rate.ZMW.toFixed(2):'Rate unavailable'}
-$$('[data-f]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.f)})});
-function open(k){
- flow=k;var d=F[k]();$('#ft').textContent=d[0];$('#fs').textContent=d[1];$('#go').textContent=d[2];
- $('#fb2').innerHTML=(d[4]?'<div class="seg" id="seg"><button data-t="momo">Mobile money</button><button data-t="bank">Bank</button></div>':'')+d[3];
- var s=$('#seg');if(s){$$('#seg button').forEach(function(x){x.classList.toggle('on',x.dataset.t===k);x.addEventListener('click',function(){open(x.dataset.t)})})}
- $$('#xs button').forEach(function(x){x.classList.toggle('on',x.dataset.x===cur);x.addEventListener('click',function(){cur=x.dataset.x;render();open('exchange')})});
- $$('#fb2 .sources').forEach(function(g){$$('.src',g).forEach(function(b){b.addEventListener('click',function(){$$('.src',g).forEach(function(x){x.classList.remove('on')});b.classList.add('on')})})});
- $$('#q .chip').forEach(function(c){c.addEventListener('click',function(){$('#a').value=c.textContent.replace(/[^\d]/g,'')})});
- if(k==='exchange')$('#a').addEventListener('input',calc);
- if(SPEND[k])bindLimit();
- show('flow')}
-function calc(){var v=parseFloat($('#a').value)||0,o=cur==='ZMW'?'USD':'ZMW';
- $('#g').textContent=rate?SYM[o]+fmt(cur==='USD'?v*rate.ZMW:v/rate.ZMW):'Rate unavailable'}
-$('#go').addEventListener('click',act);
-
-/* live rates */
-function loadRates(){
- fetch('https://open.er-api.com/v6/latest/USD').then(function(r){return r.json()}).then(function(d){
-  if(!d||!d.rates||!d.rates.ZMW)throw 0;rate=d.rates;
-  var z=rate.ZMW,items=[['USD/ZMW',z],['EUR/ZMW',z/rate.EUR],['GBP/ZMW',z/rate.GBP],['ZAR/ZMW',z/rate.ZAR],['ZMW/USD',1/z]].map(function(x){return '<span>'+x[0]+'<b>'+x[1].toFixed(x[0]==='ZMW/USD'?4:2)+'</b></span>'}).join('');
-  $('#belt').innerHTML=items+items;$('#live').textContent='Live';$('#live').classList.remove('off');
-  var r=$('#r');if(r)r.textContent=rateText();
- }).catch(function(){$('#live').textContent='Offline';$('#live').classList.add('off');if(!rate)$('#belt').innerHTML='<span>Exchange rates unavailable. Retrying…</span>'})}
-loadRates();setInterval(loadRates,300000);
-render();
-})();
-</script>
-</body>
-</html>
+function lock(){pin='';draw();$('#ph').value='';show('login');$('#pinmsg').textC
